@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Cifrar credencial</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <h1>Cifrar credencial</h1>
+  <p class="nota">Todo se cifra en este móvil. La página no envía nada a ningún sitio: genera un bloque de texto que solo puede abrir el PC de casa.</p>
+
+  <form id="f" autocomplete="off" novalidate>
+    <label>Sitio web (dominio)
+      <input id="host" name="host" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ejemplo.com" required>
+    </label>
+    <label>Usuario o correo
+      <input id="user" name="user" autocapitalize="off" spellcheck="false" autocomplete="off" required>
+    </label>
+    <label>Contraseña
+      <input id="pass" name="pass" type="password" autocomplete="new-password" required>
+    </label>
+    <label>Semilla 2FA (opcional, la clave Base32 del código de 6 dígitos)
+      <input id="totp" name="totp" autocapitalize="characters" spellcheck="false" autocomplete="off">
+    </label>
+    <label>Cuándo puede usarla Claude
+      <select id="policy" name="policy">
+        <option value="auto" selected>Cuando yo se lo pida en el chat</option>
+        <option value="approval_required">Solo con aprobación en el PC cada vez</option>
+      </select>
+    </label>
+    <p class="aviso">No metas bancos, brókers ni Hacienda: el PC los rechaza.</p>
+    <button id="cifrar" type="submit">Cifrar</button>
+  </form>
+
+  <section id="res" hidden>
+    <h2>Bloque cifrado</h2>
+    <p class="nota">Cópialo y pégalo en el chat con Claude. Sirve una sola vez y caduca en 48 h.</p>
+    <textarea id="bloque" readonly rows="8"></textarea>
+    <button id="copiar" type="button">Copiar</button>
+    <button id="otra" type="button" class="sec">Cifrar otra</button>
+  </section>
+
+  <p id="err" class="err" hidden></p>
+  <p class="pie">Huella de la llave: <code id="huella"></code></p>
+</main>
+<script src="llave-publica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
