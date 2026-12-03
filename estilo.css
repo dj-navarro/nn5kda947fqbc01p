@@ -13,6 +13,8 @@ textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8r
 button { margin-top: 1.25rem; width: 100%; padding: .85rem; font: inherit; font-weight: 600; color: #fff; background: var(--acento); border: 0; border-radius: 8px; }
 button.sec { background: transparent; color: var(--acento); border: 1px solid var(--borde); margin-top: .6rem; }
 button:disabled { opacity: .5; }
+label.check { display: flex; gap: .6rem; align-items: center; font-weight: 500; }
+label.check input { width: auto; margin: 0; }
 .nota, .pie { color: var(--suave); font-size: .9rem; }
 .aviso { color: var(--suave); font-size: .85rem; margin-top: 1rem; }
 .err { color: var(--error); font-weight: 600; }

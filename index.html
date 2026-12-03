@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Cifrar credencial</title>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <main>
@@ -18,11 +18,12 @@
     <label>Sitio web (dominio)
       <input id="host" name="host" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="ejemplo.com" required>
     </label>
-    <label>Usuario o correo
+    <label class="check"><input id="solo" type="checkbox"> Ya está guardado: solo cambio la contraseña o el 2FA</label>
+    <label id="userBox">Usuario o correo
       <input id="user" name="user" autocapitalize="off" spellcheck="false" autocomplete="off" required>
     </label>
-    <label>Contraseña
-      <input id="pass" name="pass" type="password" autocomplete="new-password" required>
+    <label><span id="passLabel">Contraseña</span>
+      <input id="pass" name="pass" type="password" autocomplete="new-password">
     </label>
     <label>Semilla 2FA (opcional, la clave Base32 del código de 6 dígitos)
       <input id="totp" name="totp" autocapitalize="characters" spellcheck="false" autocomplete="off">
@@ -48,7 +49,7 @@
   <p id="err" class="err" hidden></p>
   <p class="pie">Huella de la llave: <code id="huella"></code></p>
 </main>
-<script src="llave-publica.js"></script>
-<script src="app.js"></script>
+<script src="llave-publica.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -37,9 +37,18 @@
     return 'NLC1.' + b64url(JSON.stringify({ v: 1, id, t, host, ek: b64(ek), iv: b64(iv), ct: b64(ct) }));
   }
 
+  function modoSolo() {
+    const solo = $('solo').checked;
+    $('userBox').hidden = solo;
+    $('passLabel').textContent = solo ? 'Contraseña nueva (déjala vacía si solo cambias el 2FA)' : 'Contraseña';
+  }
+  $('solo').addEventListener('change', modoSolo);
+
   function limpiar() {
     for (const k of ['host', 'user', 'pass', 'totp']) $(k).value = '';
     $('policy').value = 'auto';
+    $('solo').checked = false;
+    modoSolo();
   }
 
   $('f').addEventListener('submit', async (ev) => {
@@ -50,9 +59,13 @@
     const password = $('pass').value;
     const totp = $('totp').value.replace(/\s/g, '').toUpperCase();
     if (!/^[a-z0-9.-]{3,253}$/.test(host) || !host.includes('.')) return err('Escribe el dominio, por ejemplo ejemplo.com');
-    if (!username || !password) return err('Faltan el usuario o la contraseña.');
+    const solo = $('solo').checked;
+    if (solo ? !password && !totp : !username || !password) return err(solo ? 'Escribe la contraseña nueva o la semilla 2FA.' : 'Faltan el usuario o la contraseña.');
     if (totp && !/^[A-Z2-7]+=*$/.test(totp)) return err('La semilla 2FA debe ser Base32 (letras A-Z y números 2-7).');
-    const datos = { username, password, policy: $('policy').value === 'auto' ? 'auto' : 'approval_required' };
+    const datos = { policy: $('policy').value === 'auto' ? 'auto' : 'approval_required' };
+    if (solo) datos.mode = 'update';
+    else datos.username = username;
+    if (password) datos.password = password;
     if (totp) datos.totp_seed = totp;
     try {
       $('bloque').value = await cifrar(host, datos);
